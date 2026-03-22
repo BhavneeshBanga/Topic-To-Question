@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+
+        <header class="header">
+            <div class="logo-mark">
+                <span class="logo-icon">⬡</span>
+            </div>
+            <h1>AI Self-Test System</h1>
+            <p class="subtitle">Sharpen your knowledge, one question at a time</p>
+        </header>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="topic">TOPIC</label>
+                <input id="topic" placeholder="e.g. Operating System Kernel" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="difficulty">DIFFICULTY</label>
+                <select id="difficulty">
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+            </div>
+
+            <button id="gen-btn" onclick="generate()">
+                <span class="btn-text">Generate Question</span>
+                <span class="btn-icon">→</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+
+        <div class="quiz-area" id="quiz-area">
+            <div class="idle-state" id="idle-state">
+                <div class="idle-icon">?</div>
+                <p>Enter a topic and generate your first question</p>
+            </div>
+
+            <div class="question-section" id="question-section" style="display:none;">
+                <div class="question-tag">Q</div>
+                <div id="question-box"></div>
+            </div>
+
+            <div id="options"></div>
+
+            <div id="result"></div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
